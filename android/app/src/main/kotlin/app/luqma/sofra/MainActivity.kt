@@ -1,4 +1,4 @@
-package com.luqma.customer
+package app.luqma.sofra
 
 import android.content.Intent
 import io.flutter.embedding.android.FlutterActivity

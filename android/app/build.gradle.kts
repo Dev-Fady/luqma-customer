@@ -8,7 +8,7 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-val customerAppId = "com.luqma.customer"
+val customerAppId = "app.luqma.sofra"
 val firebaseConfig = file("google-services.json")
 val hasCustomerFirebase = firebaseConfig.isFile && Regex(
     """"package_name"\s*:\s*"${Regex.escape(customerAppId)}""""
@@ -31,7 +31,7 @@ if (hasReleaseKeystore) {
 }
 
 android {
-    namespace = "com.luqma.customer"
+    namespace = "app.luqma.sofra"
     compileSdk = maxOf(flutter.compileSdkVersion, 36)
     ndkVersion = flutter.ndkVersion
 
@@ -42,7 +42,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.luqma.customer"
+        applicationId = "app.luqma.sofra"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = maxOf(flutter.minSdkVersion, 24)
