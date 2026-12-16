@@ -2,11 +2,11 @@
 set -euo pipefail
 
 # Requires one attached Android device with Luqma installed.
-app=app.luqma.sofra
+app=com.luqma.customerr
 action=FLUTTER_NOTIFICATION_CLICK
 category=android.intent.category.DEFAULT
 resolve=$(adb shell cmd package resolve-activity --brief -a "$action" -c "$category" -p "$app" | tr -d '\r')
-grep -Eq "^app\.luqma\.sofra/(\.MainActivity|app\.luqma\.sofra\.MainActivity)$" <<< "$resolve"
+grep -Eq "^com\.luqma\.customerr/(\.MainActivity|com\.luqma\.customerr\.MainActivity)$" <<< "$resolve"
 
 adb shell input keyevent KEYCODE_HOME
 adb shell am kill "$app"
@@ -19,7 +19,7 @@ launch() {
   adb shell am start -W -f 0x14000000 -a "$action" -c "$category" -p "$app"
   local activities
   activities=$(adb shell dumpsys activity activities)
-  grep -Eq '(mResumedActivity|topResumedActivity).*app\.luqma\.sofra/(\.MainActivity|app\.luqma\.sofra\.MainActivity)' <<< "$activities"
+  grep -Eq '(mResumedActivity|topResumedActivity).*com\.luqma\.customerr/(\.MainActivity|com\.luqma\.customerr\.MainActivity)' <<< "$activities"
 }
 
 # Synthetic intents exercise Android's native resolution without Firebase data.
