@@ -8,8 +8,19 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-if (file("google-services.json").isFile) {
+val customerAppId = "com.luqma.customer"
+val firebaseConfig = file("google-services.json")
+val hasCustomerFirebase = firebaseConfig.isFile && Regex(
+    """"package_name"\s*:\s*"${Regex.escape(customerAppId)}""""
+).containsMatchIn(firebaseConfig.readText())
+if (hasCustomerFirebase) {
     apply(plugin = "com.google.gms.google-services")
+} else {
+    val message = "Install android/app/google-services.json for $customerAppId to enable Firebase."
+    logger.warn(message)
+    tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+        doFirst { throw GradleException(message) }
+    }
 }
 
 val keystoreProperties = Properties()
@@ -20,7 +31,7 @@ if (hasReleaseKeystore) {
 }
 
 android {
-    namespace = "com.example.luqma_app"
+    namespace = "com.luqma.customer"
     compileSdk = maxOf(flutter.compileSdkVersion, 36)
     ndkVersion = flutter.ndkVersion
 
@@ -31,8 +42,7 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.luqma_app"
+        applicationId = "com.luqma.customer"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = maxOf(flutter.minSdkVersion, 24)
